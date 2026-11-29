@@ -82,7 +82,7 @@ Gut zu wissen:
 - Ein ZIP selbst hochladen (Plugins → Installieren → Plugin hochladen) geht weiterhin.
 - Ein Download-Link zu einer älteren Version auf GitHub wird bei aktivem Plugin abgelehnt. Ältere Versionen spielst du über **Plugin hochladen** ein.
 - Unter „MGD Tools“ kannst Du das Plugin mit einem Klick aktivieren oder deaktivieren. Dort siehst Du auch die Lizenz (Free oder Pro, gültig oder nicht).
-- Ab Version 2.3.0 laufen Updates über den gemeinsamen MGD-Baukasten. Beim Löschen des Plugins meldet es sich bei theme.michael-gahn.de ab.
+- Ab Version 1.7.0 laufen Updates über den gemeinsamen MGD-Baukasten. Beim Löschen des Plugins meldet es sich bei theme.michael-gahn.de ab.
 
 ## Datenschutz
 
