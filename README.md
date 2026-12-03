@@ -2,7 +2,7 @@
 
 Ein richtig schöner Login für WordPress. Du wählst ein Template, passt Farben, Logo und Hintergrund an und siehst das Ergebnis sofort live. Ohne Schriften-Download und ohne fremde Tracker.
 
-> Stand: Version 2.3.0. Getestet mit WordPress 6.x und PHP 8.5.
+> Stand: Version 2.4.0. Getestet mit WordPress 6.x und PHP 8.5.
 
 ## Was kann das Plugin?
 
