@@ -114,8 +114,8 @@ final class MGD_Login_Admin {
 		<div class="mgd-la">
 			<?php // Kopf macht der Baukasten (frame), hier nur die Knöpfe ?>
 			<p class="mgd-la-actions">
-				<a class="mgd-ui-btn" href="<?php echo esc_url( wp_login_url() ); ?>" target="_blank" rel="noopener">Login-Seite öffnen <span class="screen-reader-text">(neuer Tab)</span></a>
-				<a class="mgd-ui-btn" href="<?php echo esc_url( MGD_Login_Templates::SHOP_URL ); ?>" target="_blank" rel="noopener">Mehr Templates <span class="screen-reader-text">(neuer Tab)</span></a>
+				<a class="button mgd-ui-btn mgd-ui-btn--primary" href="<?php echo esc_url( wp_login_url() ); ?>" target="_blank" rel="noopener">Login-Seite öffnen <span class="screen-reader-text">(neuer Tab)</span></a>
+				<a class="button mgd-ui-btn" href="<?php echo esc_url( MGD_Login_Templates::SHOP_URL ); ?>" target="_blank" rel="noopener">Mehr Templates <span class="screen-reader-text">(neuer Tab)</span></a>
 			</p>
 			<?php settings_errors(); ?>
 			<?php $this->conflicts(); ?>
