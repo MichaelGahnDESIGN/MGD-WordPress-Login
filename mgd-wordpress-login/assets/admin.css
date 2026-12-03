@@ -62,4 +62,4 @@
 /* Layout Karten, Baukasten label:has(radio) überstimmen */
 .mgd-la .mgd-la-tpls label.mgd-la-tpl { display: flex; align-items: stretch; min-height: 0; text-align: left; }
 .mgd-la .mgd-la-tpl__name, .mgd-la .mgd-la-tpl__desc { display: block; }
-.mgd-la div.mgd-la-field > label { display: block; min-height: 0; }
+.mgd-la p.mgd-la-field > label { display: block; min-height: 0; }
