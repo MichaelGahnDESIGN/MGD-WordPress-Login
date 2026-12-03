@@ -69,3 +69,11 @@
 .mgd-tools .mgd-la select, .mgd-tools .mgd-la input[type="number"], .mgd-tools .mgd-la input[type="text"], .mgd-tools .mgd-la textarea { color: var(--mgd-ui-text, #1d2327); background-color: var(--mgd-ui-surface, #fff); border-color: var(--mgd-ui-border-strong, #8c8f94); }
 .mgd-tools .mgd-la select { appearance: auto; background-image: none; color-scheme: light dark; padding-right: 8px; }
 .mgd-tools[data-mgd-theme="dark"] .mgd-la select, [data-mgd-theme="dark"] .mgd-la select { color-scheme: dark; }
+/* Kein Bild lesbar, 320px ohne Querschieben */
+.mgd-la .mgd-la-media__box span { padding: 3px 10px; color: #fff; background: #111214; border-radius: 6px; text-shadow: none; }
+.mgd-la, .mgd-la-grid > *, .mgd-la-box { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 1180px) { .mgd-la .mgd-la-grid { grid-template-columns: minmax(0, 1fr); } }
+.mgd-la select, .mgd-la textarea, .mgd-la input[type="text"] { max-width: 100%; }
+@media (max-width: 400px) { .mgd-la-box { padding: 18px 14px; } .mgd-la-cols { grid-template-columns: minmax(0, 1fr); } .mgd-la-devices { flex-wrap: wrap; } }
+/* langer Zurücksetzen Button darf umbrechen */
+.mgd-tools .mgd-la .mgd-la-save .button { max-width: 100%; white-space: normal; height: auto; }

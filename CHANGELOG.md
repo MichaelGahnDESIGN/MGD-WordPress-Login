@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.3] - 2026-12-04
+
+- Neuer Baukasten 1.22.5.
+- Hinweis „Kein Bild“ besser lesbar, kein seitliches Schieben auf sehr schmalen Handys.
+
 ## [2.5.2] - 2026-12-03
 
 - Einheitlicher Seitenkopf mit Umschalter Automatisch/Hell/Dunkel.
