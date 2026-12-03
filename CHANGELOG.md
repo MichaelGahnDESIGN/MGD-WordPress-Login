@@ -4,7 +4,7 @@
 
 - Einheitlicher Seitenkopf mit Umschalter Automatisch/Hell/Dunkel.
 - Farben in Schwarz, Weiß und Rot, neues Icon.
-- Neuer Baukasten 1.22.1.
+- Neuer Baukasten 1.22.2.
 
 ## [2.5.1] - 2026-12-03
 

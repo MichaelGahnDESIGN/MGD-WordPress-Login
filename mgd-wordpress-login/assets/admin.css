@@ -59,9 +59,7 @@
 /* Dunkelmodus Texte */
 .mgd-la-box, .mgd-la-box h2, .mgd-la-box label, .mgd-la-side, .mgd-la-tpl { color: var(--mgd-ui-text, #1d2327); }
 .mgd-la-box .description, .mgd-la-install .description { color: var(--mgd-ui-text-muted, #50575e); }
-/* Baukasten-Label Regeln überstimmen */
-.mgd-la label.mgd-la-tpl { display: flex; align-items: stretch; min-height: 0; text-align: left; }
+/* Layout Karten, Baukasten label:has(radio) überstimmen */
+.mgd-la .mgd-la-tpls label.mgd-la-tpl { display: flex; align-items: stretch; min-height: 0; text-align: left; }
 .mgd-la .mgd-la-tpl__name, .mgd-la .mgd-la-tpl__desc { display: block; }
-.mgd-la .mgd-la-field > label { display: block; min-height: 0; }
-/* Entfernen Link, auch dunkel lesbar */
-.mgd-tools .mgd-la .button-link, .mgd-ui .mgd-la .button-link { color: var(--mgd-ui-accent-text, #ce1517); }
+.mgd-la div.mgd-la-field > label { display: block; min-height: 0; }
