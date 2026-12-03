@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.2] - 2026-12-03
+
+- Einheitlicher Seitenkopf mit Umschalter Automatisch/Hell/Dunkel.
+- Farben in Schwarz, Weiß und Rot, neues Icon.
+- Neuer Baukasten 1.22.0.
+
 ## [2.5.1] - 2026-12-03
 
 - Eigene Primärfarbe aus MGD Tools jetzt auch auf Knöpfen, Schildern und Links, im Dunkel-Modus automatisch gut lesbar.

@@ -111,19 +111,12 @@ final class MGD_Login_Admin {
 		$current  = isset( $all[ $s['template'] ] ) ? $s['template'] : 'aurora';
 		$this->tpl_vars = MGD_Login_Templates::get( $current )['vars'];
 		?>
-		<div class="wrap mgd-la">
-			<header class="mgd-la-hero">
-				<div>
-					<p class="mgd-la-kicker">MGD · WORDPRESS</p>
-					<h1>MGD WordPress Login</h1>
-					<p>Gib deiner Anmeldeseite ein Gesicht. Template wählen, Farben und Logo anpassen, rechts live ansehen.</p>
-				</div>
-				<div class="mgd-la-hero__actions">
-					<a class="button button-primary" href="<?php echo esc_url( wp_login_url() ); ?>" target="_blank" rel="noopener">Login-Seite öffnen <span class="screen-reader-text">(neuer Tab)</span></a>
-					<a class="button" href="<?php echo esc_url( MGD_Login_Templates::SHOP_URL ); ?>" target="_blank" rel="noopener">Mehr Templates <span class="screen-reader-text">(neuer Tab)</span></a>
-				</div>
-			</header>
-			<hr class="wp-header-end">
+		<div class="mgd-la">
+			<?php // Kopf macht der Baukasten (frame), hier nur die Knöpfe ?>
+			<p class="mgd-la-actions">
+				<a class="mgd-ui-btn" href="<?php echo esc_url( wp_login_url() ); ?>" target="_blank" rel="noopener">Login-Seite öffnen <span class="screen-reader-text">(neuer Tab)</span></a>
+				<a class="mgd-ui-btn" href="<?php echo esc_url( MGD_Login_Templates::SHOP_URL ); ?>" target="_blank" rel="noopener">Mehr Templates <span class="screen-reader-text">(neuer Tab)</span></a>
+			</p>
 			<?php settings_errors(); ?>
 			<?php $this->conflicts(); ?>
 
