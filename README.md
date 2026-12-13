@@ -2,7 +2,13 @@
 
 Ein richtig schöner Login für WordPress. Du wählst ein Template, passt Farben, Logo und Hintergrund an und siehst das Ergebnis sofort live. Ohne Schriften-Download und ohne fremde Tracker.
 
-> Stand: Version 2.5.5. Getestet mit WordPress 6.x und PHP 8.5.
+> Stand: Version 2.5.6. Getestet mit WordPress 6.x und PHP 8.5.
+
+## Neu in 2.5.6
+
+- Neue Seite **MGD Tools > Konfiguration**: Aussehen deines Logins als Datei sichern und wieder einspielen.
+- Vor dem Einspielen siehst du, was sich ändert, und nimmst jede Änderung einzeln an. Mit einem Snapshot (gesicherter alter Stand) kommst du zurück.
+- Nicht in der Datei: Titel, Untertitel, Fußzeile, eigenes CSS, Bilder und die Regler für Deckkraft, Rundung, Unschärfe, Kartenbreite und Abdunkeln.
 
 ## Was kann das Plugin?
 
