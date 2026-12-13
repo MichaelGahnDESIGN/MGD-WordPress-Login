@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Tags: login, login page, custom login, design
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 2.5.4
+Stable tag: 2.5.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,10 @@ Updates kommen über theme.michael-gahn.de und GitHub. Vor dem Einspielen wird d
 4. Links im Menü erscheint „MGD Login“.
 
 == Changelog ==
+
+= 2.5.5 =
+* Neuer Baukasten 1.25.0: Ist der Lizenzserver nicht erreichbar, bleibt Pro jetzt 7 Tage an (vorher 2 Tage).
+* Klarere Hinweise im Lizenzmenü, zum Beispiel bei zu vielen Domains.
 
 = 2.5.4 =
 * Neues Design für MGD Tools (Baukasten 1.24.0): Menü mit Gruppen, übersichtliche Lizenz-Seite.
