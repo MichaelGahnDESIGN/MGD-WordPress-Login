@@ -4,7 +4,7 @@
 
 - Neu: Unter MGD Tools gibt es jetzt die Seite "Konfiguration". Du kannst das Aussehen deines Logins (Layout, Farben, Schrift, Effekte) als Datei sichern und wieder einspielen. Vor dem Einspielen siehst du, was sich ändert, und kannst jede Änderung einzeln annehmen. Der alte Stand wird als Snapshot gesichert (die letzten 10).
 - Nicht in der Datei: Titel, Untertitel, Fußzeile, eigenes CSS, Bilder, "Daten beim Löschen entfernen" und die Regler für Deckkraft, Rundung, Unschärfe, Kartenbreite und Abdunkeln. Lizenzschlüssel und Zugangsdaten sind nie drin.
-- Neuer Baukasten 1.26.0.
+- Neuer Baukasten 1.26.1.
 
 ## [2.5.5] - 2026-12-13
 
