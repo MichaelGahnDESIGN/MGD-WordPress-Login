@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.7] - 2026-12-14
+
+- Neu: MGD Login Pro bekommt seine Updates jetzt direkt von theme.michael-gahn.de (privater Download mit dem Schlüssel deiner Installation).
+- Behoben: MGD-Seiten waren im Hell- und Dunkelmodus teils schwer lesbar.
+- Neuer Baukasten 1.26.6.
+
 ## [2.5.6] - 2026-12-13
 
 - Neu: Unter MGD Tools gibt es jetzt die Seite "Konfiguration". Du kannst das Aussehen deines Logins (Layout, Farben, Schrift, Effekte) als Datei sichern und wieder einspielen. Vor dem Einspielen siehst du, was sich ändert, und kannst jede Änderung einzeln annehmen. Der alte Stand wird als Snapshot gesichert (die letzten 10).

@@ -2,7 +2,12 @@
 
 Ein richtig schöner Login für WordPress. Du wählst ein Template, passt Farben, Logo und Hintergrund an und siehst das Ergebnis sofort live. Ohne Schriften-Download und ohne fremde Tracker.
 
-> Stand: Version 2.5.6. Getestet mit WordPress 6.x und PHP 8.5.
+> Stand: Version 2.5.7. Getestet mit WordPress 6.x und PHP 8.5.
+
+## Neu in 2.5.7
+
+- Wenn du **MGD Login Pro** hast, bekommt es jetzt seine Updates direkt von theme.michael-gahn.de. Dafür brauchst du nur dein verbundenes Konto, kein extra Schlüssel.
+- Die MGD-Seiten sind im Hell- und Dunkelmodus besser lesbar.
 
 ## Neu in 2.5.6
 
