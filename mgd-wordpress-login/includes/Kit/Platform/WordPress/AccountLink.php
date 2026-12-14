@@ -31,20 +31,34 @@ final class AccountLink
     /** erstes MGD-Plugin mit Schlüssel @return array{product:string,install_id:string,key:string}|null */
     public static function credentials(): ?array
     {
+        return self::all()[0] ?? null;
+    }
+
+    /** alle MGD-Plugins mit Schlüssel + Melden an, Reihenfolge wie MGD Tools @return list<array{product:string,install_id:string,key:string}> */
+    public static function all(): array
+    {
+        $prods = [];
         foreach (Tools::entries() as $e) {
-            if (!$e['install'] instanceof \Closure) {
-                continue;
+            if ($e['install'] instanceof \Closure) {
+                $prods[] = (string) $e['product'];
             }
-            $product = (string) $e['product'];
+        }
+        // Add-ons ohne eigene Zeile (nur Install-Client gestartet) hinten dran
+        $boot = $GLOBALS[InstallBoot::GLOBAL_KEY] ?? [];
+        foreach (is_array($boot) ? array_keys($boot) : [] as $p) {
+            $prods[] = (string) $p;
+        }
+        $out = [];
+        foreach (array_unique($prods) as $product) {
             $raw = \get_option('mgd_install_' . str_replace('-', '_', $product), '');
             $st = is_string($raw) ? json_decode($raw, true) : (is_array($raw) ? $raw : null);
             $c = is_array($st) ? Account::credentials($st, $product) : null;
             if ($c !== null) {
-                return $c;
+                $out[] = $c;
             }
         }
 
-        return null;
+        return $out;
     }
 
     // irgendein MGD-Plugin darf melden (leerer Zustand = Standard an)
@@ -72,8 +86,10 @@ final class AccountLink
 
     public static function core(): Account
     {
+        $all = self::all();
+
         return new Account(
-            self::credentials(),
+            $all[0] ?? null,
             static function (string $k): mixed {
                 $v = \get_transient(self::key($k));
 
@@ -87,7 +103,8 @@ final class AccountLink
             },
             self::$http,
             'MGD-Kit/' . \Mgd\WordPressLogin\Kit\KitInfo::VERSION,
-            self::waiting()
+            self::waiting(),
+            array_slice($all, 1, 30)
         );
     }
 

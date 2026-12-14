@@ -3,7 +3,7 @@
  * Plugin Name: MGD Login
  * Plugin URI: https://theme.michael-gahn.de/plugins/plugin-login-wordpress
  * Description: Ein richtig schöner Login mit Templates, Animationen und eigenen Farben, Logo und Hintergrund.
- * Version: 2.5.7
+ * Version: 2.5.8
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Michael Gahn DESIGN
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MGD_LOGIN_VERSION', '2.5.7' );
+define( 'MGD_LOGIN_VERSION', '2.5.8' );
 define( 'MGD_LOGIN_FILE', __FILE__ );
 define( 'MGD_LOGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MGD_LOGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -56,6 +56,8 @@ Setup::tools( __FILE__, 'mgd-wordpress-login', 'wordpress', MGD_LOGIN_VERSION, '
 	'repo'     => 'MGD-WordPress-Login',
 	'settings' => array( 'page' => 'mgd-login-settings', 'legacy' => array( 'mgd-login-plugins' ), 'title' => 'Login', 'frame' => true, 'intro' => 'Hier stellst du den Login ein.', 'cap' => 'manage_options', 'render' => static function (): void { MGD_Login_Plugin::$admin?->page(); } ),
 	'license'  => false,
+	// Pro-Version = Add-on MGD Login Pro, Lizenz-Seite zeigt so den echten Stand statt "Keine Pro-Version"
+	'pro'      => array( 'mgd-login-pro' => 'Login Pro' ),
 ) );
 
 // Konfig sichern (Export/Import/Snapshots) unter MGD Tools - Katalog > config/optionen.json

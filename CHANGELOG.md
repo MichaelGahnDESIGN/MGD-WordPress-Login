@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.8] - 2026-12-14
+
+- Behoben: „Konto verbinden“ bestätigt jetzt auch MGD Login Pro. Vorher bekam es danach keine Updates.
+- Behoben: Die Lizenz-Seite zeigte bei Login „Keine Pro-Version“, obwohl es Login Pro gibt.
+- Neu: Die Lizenz-Seite ist übersichtlicher. Neuer Baukasten 1.26.8.
+
 ## [2.5.7] - 2026-12-14
 
 - Neu: MGD Login Pro bekommt seine Updates jetzt direkt von theme.michael-gahn.de (privater Download mit dem Schlüssel deiner Installation).

@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Tags: login, login page, custom login, design
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 2.5.7
+Stable tag: 2.5.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,10 @@ Updates kommen über theme.michael-gahn.de und GitHub. Vor dem Einspielen wird d
 4. Links im Menü erscheint „MGD Login“.
 
 == Changelog ==
+
+= 2.5.8 =
+* Konto verbinden bestätigt jetzt auch MGD Login Pro, damit es Updates bekommt.
+* Die Lizenz-Seite in MGD Tools zeigt Login Pro richtig an und ist übersichtlicher. Neuer Baukasten 1.26.8.
 
 = 2.5.7 =
 * MGD Login Pro bekommt jetzt Updates direkt von theme.michael-gahn.de.
