@@ -139,5 +139,14 @@ final class ToolsTexts
     public const ACC_PILL_OFF = \Mgd\WordPressLogin\Kit\Account\AccountTexts::PILL_OFF;
     public const ACC_LEAD_CONNECTED = \Mgd\WordPressLogin\Kit\Account\AccountTexts::LEAD_CONNECTED;
     public const ACC_WAIT = \Mgd\WordPressLogin\Kit\Account\AccountTexts::WAIT;
+    // Fenster nach Konto verbinden (Kit 1.27, Wunsch Michael)
+    public const ACC_OK_TITLE = 'Erfolgreich verbunden';
+    public const ACC_OK_TEXT = 'Diese Website ist jetzt mit deinem Konto verbunden. Updates und deine Lizenzen laufen ab sofort darüber.';
+    public const ACC_OK_TEXT_NAME = 'Diese Website ist jetzt mit deinem Konto %s verbunden. Updates und deine Lizenzen laufen ab sofort darüber.';
+    public const ACC_OK_BTN = 'Alles klar';
+    public const ACC_FAIL_TITLE = 'Nicht verbunden';
+    public const ACC_FAIL_TEXT = 'Upsi, da ist was schief gelaufen, versuche es noch einmal.';
+    public const ACC_RETRY = 'Noch einmal verbinden';
+    public const ACC_CLOSE = 'Schließen';
     public const RETRY = 'Das hat nicht geklappt. Bitte lade die Seite neu und versuche es noch einmal.';
 }

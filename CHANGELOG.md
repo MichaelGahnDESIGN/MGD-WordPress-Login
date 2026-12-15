@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.9] - 2026-12-15
+
+- Neu: Baukasten 1.29.1. Veränderte Dateien eines Pro-Plugins lösen nur einen Hinweis aus (Plugin-Liste + E-Mail an den Admin), Pro bleibt an. Damit kann MGD Login Pro 0.4.4 den Tagescheck nutzen.
+- Behoben: Die Theme-Karte in MGD Tools zeigte nach 15 Minuten „Für deine Website“ statt „Aktives Theme“.
+- Behoben: Umschalter Hell/Dunkel sieht auch neben Plugins mit älterem Baukasten richtig aus.
+
 ## [2.5.8] - 2026-12-14
 
 - Behoben: „Konto verbinden“ bestätigt jetzt auch MGD Login Pro. Vorher bekam es danach keine Updates.

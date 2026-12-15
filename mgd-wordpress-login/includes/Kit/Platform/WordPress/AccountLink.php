@@ -19,6 +19,7 @@ final class AccountLink
     public const VERIFY_PREFIX = 'mgd_kit_verify_';
     public const VERIFY_TTL = Account::VERIFY_TTL;
     public const REST_NS = 'mgd-kit/v1';
+    public const STATE_AJAX = 'mgd_tools_account_state';
 
     private static ?HttpPost $http = null;
 
@@ -122,6 +123,15 @@ final class AccountLink
     public static function disconnect(): bool
     {
         return self::core()->disconnect();
+    }
+
+    // Stand fürs Verbinden-Fenster abfragen (Kit 1.27), frisch vom Server, nur Admin
+    public static function stateAjax(): void
+    {
+        if (!\current_user_can('manage_options') || \wp_verify_nonce((string) ($_POST['n'] ?? ''), self::STATE_AJAX) === false) {
+            \wp_send_json(['state' => ''], 403);
+        }
+        \wp_send_json(['state' => self::status(true)['state']]);
     }
 
     // REST-Prüfpfad für den Rückruf, liefert nur ein gerade erzeugtes Prüfwort
