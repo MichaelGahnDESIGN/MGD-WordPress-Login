@@ -1,5 +1,9 @@
 # Änderungen
 
+## [2.6.1] - 2026-12-16
+
+- Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [2.6.0] - 2026-12-16
 
 - Neu: Bereich „Feinschliff“ für alle Layouts, auch Pro. Schriftfarben getrennt (Titel, Text, Beschriftungen, Feldtext, Platzhalter, Links, Fußzeile), Eingabefelder normal und aktiv (Hintergrund, Rahmen mit Stärke, Art und Farbe), Rahmen und Schatten der Karte, Häkchen, Button normal und bei Maus darüber, Meldungen. Einklappbare Gruppen, leer = wie im Layout, je Gruppe zurücksetzen.
