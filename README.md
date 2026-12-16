@@ -2,7 +2,14 @@
 
 Ein richtig schöner Login für WordPress. Du wählst ein Template, passt Farben, Logo und Hintergrund an und siehst das Ergebnis sofort live. Ohne Schriften-Download und ohne fremde Tracker.
 
-> Stand: Version 2.5.9. Getestet mit WordPress 6.x und PHP 8.5.
+> Stand: Version 2.6.0. Getestet mit WordPress 6.x und PHP 8.5.
+
+## Neu in 2.6.0
+
+- Neuer Bereich **Feinschliff**: Schriftfarben für jede Stelle, Felder normal und aktiv (Hintergrund, Rahmen mit Stärke, Art und Farbe), Rahmen der Karte, Häkchen, Button und Meldungen. Alles leer = wie im Layout.
+- Farbe, Deckkraft und Unschärfe der Login-Karte greifen jetzt auch dann, wenn dein Theme oder ein anderes Plugin die Login-Seite mitgestaltet.
+
+So geht's: **MGD Tools > Login** öffnen, zu **5 Feinschliff** scrollen, eine Gruppe aufklappen (zum Beispiel „Eingabefelder (aktiv)“), Farbe wählen, rechts in der Vorschau ansehen, **Änderungen speichern**.
 
 ## Neu in 2.5.9
 

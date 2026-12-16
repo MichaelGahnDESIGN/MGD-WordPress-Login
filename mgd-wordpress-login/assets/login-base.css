@@ -135,6 +135,9 @@ body.mgd-login.mgd-logo-name #login h1 a {
 	font-weight: 700;
 	line-height: 1.2;
 	letter-spacing: -.01em;
+	/* lange Namen mit Trennstrich statt mitten im Wort */
+	-webkit-hyphens: auto;
+	hyphens: auto;
 	overflow-wrap: anywhere;
 }
 body.mgd-login.mgd-logo-none #login h1 { display: none; }

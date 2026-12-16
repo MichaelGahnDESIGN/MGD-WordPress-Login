@@ -13,7 +13,19 @@
 .mgd-la-field .description { display: block; margin-top: 4px; }
 .mgd-la-num input { width: 120px; }
 .mgd-la-field select { max-width: 100%; }
-.mgd-la-warn { margin: 12px 0 0; padding: 10px 12px; color: #1d2327; background: #fff4de; border-left: 4px solid #dba617; border-radius: 4px; }
+/* Warnbox: auch im Dunkelmodus dunkle Schrift auf hell */
+.mgd-la-warn, .mgd-tools .mgd-la .mgd-la-box p.mgd-la-warn { margin: 12px 0 0; padding: 10px 12px; color: #1d2327 !important; background: #fff4de; border: 1px solid #dba617; border-radius: 4px; }
+.mgd-la-warn[hidden], .mgd-tools .mgd-la .mgd-la-box p.mgd-la-warn[hidden] { display: none; }
+/* Feinschliff Gruppen */
+.mgd-la-group { margin-top: 10px; border: 1px solid var(--mgd-ui-border, #dcdcde); border-radius: 10px; }
+.mgd-la-group summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 14px; font-weight: 600; cursor: pointer; border-radius: 10px; }
+.mgd-la-group summary::after { content: ""; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.mgd-la-group[open] summary::after { transform: rotate(225deg); }
+.mgd-la-group summary::-webkit-details-marker { display: none; }
+.mgd-la-group summary:focus-visible { outline: 2px solid #ce1517; outline-offset: 1px; }
+.mgd-la-count { margin-left: auto; padding: 2px 9px; color: #fff; background: #ce1517; border-radius: 99px; font-size: 11px; font-weight: 700; }
+.mgd-la-count[hidden] { display: none; }
+.mgd-la-group__body { padding: 0 14px 6px; }
 
 /* Template Galerie */
 .mgd-la-tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 14px; }

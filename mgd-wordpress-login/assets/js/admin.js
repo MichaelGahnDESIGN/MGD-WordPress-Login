@@ -100,8 +100,28 @@
 		// Effekte zurück auf "Wie das Layout"
 		$.each(['particles', 'light', 'card_fx', 'position'], function (i, k) { $('#mgd-' + k).val(''); });
 		$('#mgd-particle_amount').val('100');
-		later();
+		clearStyles($('.mgd-la'));
 	});
+
+	// Feinschliff: wie viele Werte sind je Gruppe gesetzt
+	function counts() {
+		$('.mgd-la-group').each(function () {
+			var n = $(this).find('.mgd-la-style').filter(function () { return this.value !== ''; }).length;
+			$(this).find('.mgd-la-count').prop('hidden', !n).text(n + ' geändert');
+		});
+	}
+	function clearStyles(box) {
+		box.find('.mgd-la-style').each(function () {
+			this.value = '';
+			// Farbknopf zieht über input nach
+			if (this.hasAttribute('data-mgd-color')) { this.dispatchEvent(new Event('input')); }
+		});
+		counts();
+		later();
+	}
+	$(form).on('input change', '.mgd-la-style', counts);
+	$(form).on('click', '[data-group-reset]', function () { clearStyles($(this).closest('.mgd-la-group')); });
+	counts();
 
 	// Kontrast Text auf Karte, WCAG 4.5:1
 	function lum(hex) {

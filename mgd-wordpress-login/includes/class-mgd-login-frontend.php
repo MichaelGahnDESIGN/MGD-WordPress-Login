@@ -39,7 +39,9 @@ final class MGD_Login_Frontend {
 
 		// Kern-Texte aus WordPress, damit die Vorschau in jeder Sprache stimmt
 		// phpcs:disable WordPress.WP.I18n.TextDomainMismatch,WordPress.WP.I18n.MissingArgDomain
-		login_header( __( 'Log In' ), '', null );
+		$s      = MGD_Login_Settings::get();
+		$sample = '' !== $s['m_bg'] . $s['m_text'] . $s['m_border_c'] ? '<p class="message">So sieht eine Meldung aus.</p>' : '';
+		login_header( __( 'Log In' ), $sample, null );
 		?>
 		<form name="loginform" id="loginform" action="#" method="post" onsubmit="return false;">
 			<p><label for="user_login"><?php echo esc_html__( 'Username or Email Address' ); ?></label>
@@ -80,21 +82,28 @@ final class MGD_Login_Frontend {
 			wp_add_inline_script( 'mgd-login-fx', 'window.MGDLoginFX=' . wp_json_encode( $conf ) . ';', 'before' );
 		}
 		$css = self::variables( $tpl );
+		// eigene Karte + Feinschliff, vor dem eigenen CSS
+		$css .= "\n" . MGD_Login_Styles::css( self::$s, self::values( $tpl ) );
 		if ( '' !== self::$s['custom_css'] ) {
 			$css .= "\n" . MGD_Login_Settings::clean_css( self::$s['custom_css'] );
 		}
 		wp_add_inline_style( 'mgd-login-tpl-' . self::$tpl, str_ireplace( '</style', '', $css ) );
 	}
 
-	/** Template-Standard + eigene Werte als CSS-Variablen */
-	private static function variables( array $tpl ): string {
-		$s = self::$s;
+	/** Template-Standard + eigene Werte */
+	private static function values( array $tpl ): array {
 		$v = $tpl['vars'];
 		foreach ( array( 'bg1', 'bg2', 'accent', 'card', 'text', 'card_opacity', 'radius', 'blur', 'card_width', 'overlay' ) as $key ) {
-			if ( '' !== $s[ $key ] ) {
-				$v[ $key ] = $s[ $key ];
+			if ( '' !== self::$s[ $key ] ) {
+				$v[ $key ] = self::$s[ $key ];
 			}
 		}
+		return $v;
+	}
+
+	private static function variables( array $tpl ): string {
+		$s = self::$s;
+		$v = self::values( $tpl );
 		$fonts = MGD_Login_Settings::fonts();
 		$font  = $fonts[ $s['font'] ][1] ?? $fonts['system'][1];
 		$logo  = $s['logo_id'] ? wp_get_attachment_image_url( (int) $s['logo_id'], 'full' ) : '';

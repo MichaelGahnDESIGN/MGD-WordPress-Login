@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Tags: login, login page, custom login, design
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 2.5.9
+Stable tag: 2.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,10 @@ Updates kommen über theme.michael-gahn.de und GitHub. Vor dem Einspielen wird d
 4. Links im Menü erscheint „MGD Login“.
 
 == Changelog ==
+
+= 2.6.0 =
+* Neu: Feinschliff mit Schriftfarben, Feldern, Rahmen, Button und Meldungen.
+* Behoben: Login-Karte liess sich nicht bearbeiten, wenn Theme oder Plugin das Formular mitgestalten.
 
 = 2.5.9 =
 * Neuer Baukasten 1.29.1: Ist eine Datei eines Pro-Plugins verändert, kommt nur ein Hinweis (Plugin-Liste + E-Mail an den Admin). Pro bleibt an.

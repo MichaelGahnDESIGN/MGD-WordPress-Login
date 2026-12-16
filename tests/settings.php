@@ -23,6 +23,7 @@ $GLOBALS['mgd_test_files'] = array( 12 => tempnam( sys_get_temp_dir(), 'mgd' ) .
 file_put_contents( $GLOBALS['mgd_test_files'][12], '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175.52 155.09"></svg>' );
 file_put_contents( $GLOBALS['mgd_test_files'][13], '<svg xmlns="http://www.w3.org/2000/svg"></svg>' );
 
+require __DIR__ . '/../mgd-wordpress-login/includes/class-mgd-login-styles.php';
 require __DIR__ . '/../mgd-wordpress-login/includes/class-mgd-login-settings.php';
 require __DIR__ . '/../mgd-wordpress-login/includes/class-mgd-login-templates.php';
 require __DIR__ . '/../mgd-wordpress-login/includes/class-mgd-login-frontend.php';
@@ -78,5 +79,37 @@ $b = MGD_Login_Settings::sanitize( array( 'bg_mode' => 'x;}', 'bg_pos' => 'url(e
 check( 'Hintergrund: Unsinn fällt auf Ausschnitt + Mitte zurück', 'cover' === $b['bg_mode'] && 'center' === $b['bg_pos'] );
 $b = MGD_Login_Settings::sanitize( array() );
 check( 'Hintergrund: Standard ist Ausschnitt + Mitte', 'cover' === $b['bg_mode'] && 'center' === $b['bg_pos'] );
+
+// Feinschliff + Karte
+$css = static function ( array $raw ): string {
+	$s = MGD_Login_Settings::sanitize( $raw );
+	$v = MGD_Login_Templates::get( 'aurora' )['vars'];
+	foreach ( array( 'card', 'card_opacity' ) as $k ) {
+		if ( '' !== $s[ $k ] ) {
+			$v[ $k ] = $s[ $k ];
+		}
+	}
+	return MGD_Login_Styles::css( $s, $v );
+};
+check( 'Ohne eigene Werte kein zusätzliches CSS (Update ändert nichts)', '' === $css( array() ) );
+check( 'Alte Einstellungen ohne neue Schlüssel laufen', '' === MGD_Login_Styles::css( array_fill_keys( array( 'card', 'text', 'card_opacity', 'radius', 'blur', 'card_width' ), '' ), array() ) );
+$o = $css( array( 'card' => '#8a8a8a', 'card_opacity' => '10', 'blur' => '40' ) );
+check( 'Karte: Farbe + Deckkraft mit !important', str_contains( $o, 'html body.login.mgd-login #login form{background:color-mix(in srgb, #8a8a8a 10%, transparent) !important;' ) );
+check( 'Karte: Unschärfe mit !important', str_contains( $o, 'backdrop-filter:blur(40px) saturate(140%) !important' ) );
+check( 'Kosmos-Panel bekommt die Deckkraft', str_contains( $o, '.mgd-t-cosmos.mgd-pos-right::before{background:color-mix(in srgb, #8a8a8a 10%, transparent) !important' ) );
+check( 'Split bekommt bei Deckkraft eine Karte', str_contains( $o, '.mgd-t-split #login form{padding:30px 28px 28px !important' ) );
+$o = $css( array( 'card' => '#8a8a8a' ) );
+check( 'Split ohne Deckkraft bleibt am Desktop ohne Karte', str_contains( $o, '@media (min-width: 861px){html body.login.mgd-login.mgd-t-split #login form{background:transparent !important' ) );
+$o = $css( array( 'f_border_w' => '2', 'f_border_c' => '#ff0000', 'f_focus_style' => 'dashed', 'f_focus_w' => '3' ) );
+check( 'Feld-Rahmen: Stärke ohne Art wird durchgezogen', str_contains( $o, 'border-width:2px !important;border-style:solid !important;border-color:#ff0000 !important' ) );
+check( 'Feld aktiv: eigene Art + Stärke', str_contains( $o, ':focus{border-width:3px !important;border-style:dashed !important;}' ) );
+$o = $css( array( 'b_bg' => '#111111', 'b_hover_bg' => '#ce1517', 'c_link' => '#00ff00', 'c_holder' => '#abcdef', 'm_text' => '#123456', 'cb_on' => '#654321' ) );
+foreach ( array( '.button-primary{color:#ffffff !important;background:#111111', ':hover{background:#ce1517', '#nav a,', '::placeholder', 'color:#123456', 'checked{background:#654321' ) as $needle ) {
+	check( 'CSS enthält ' . $needle, str_contains( $o, $needle ) );
+}
+$x = MGD_Login_Settings::sanitize( array( 'c_title' => 'red;}</style>', 'k_border_style' => 'solid;}body{display:none', 'f_height' => '9999', 'b_radius' => '4px;}', 'm_bg' => array( 'x' ), 'k_shadow' => 'url(x)' ) );
+check( 'Feinschliff: Farbe wird bereinigt', '' === $x['c_title'] && '' === $x['m_bg'] );
+check( 'Feinschliff: Rahmenart und Schatten nur aus der Liste', '' === $x['k_border_style'] && '' === $x['k_shadow'] );
+check( 'Feinschliff: Zahlen werden begrenzt, Unsinn wird leer', 80 === $x['f_height'] && '' === $x['b_radius'] );
 
 exit( $fails ? 1 : 0 );

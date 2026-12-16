@@ -1,5 +1,14 @@
 # Änderungen
 
+## [2.6.0] - 2026-12-16
+
+- Neu: Bereich „Feinschliff“ für alle Layouts, auch Pro. Schriftfarben getrennt (Titel, Text, Beschriftungen, Feldtext, Platzhalter, Links, Fußzeile), Eingabefelder normal und aktiv (Hintergrund, Rahmen mit Stärke, Art und Farbe), Rahmen und Schatten der Karte, Häkchen, Button normal und bei Maus darüber, Meldungen. Einklappbare Gruppen, leer = wie im Layout, je Gruppe zurücksetzen.
+- Behoben: Farbe, Deckkraft und Unschärfe der Login-Karte hatten keine Wirkung, wenn ein Theme oder ein anderes Plugin das Anmeldeformular mitgestaltet (Karte blieb weiß, Schrift darauf unsichtbar).
+- Behoben: Deckkraft und Unschärfe wirkten bei „Split Screen“ und „Kosmos“ am Desktop nicht.
+- Behoben: Lange Website-Namen brachen mitten im Wort um, jetzt mit Trennstrich.
+- Behoben: Die Kontrast-Warnung in den Einstellungen war im Dunkelmodus nicht lesbar.
+- Wichtig nur für Fortgeschrittene: Selbst eingestellte Karten-Werte, die Textfarbe und Feinschliff-Werte gelten mit `!important`. Wer sie per eigenem CSS überschreiben will, schreibt dort auch `!important`.
+
 ## [2.5.9] - 2026-12-15
 
 - Neu: Baukasten 1.29.1. Veränderte Dateien eines Pro-Plugins lösen nur einen Hinweis aus (Plugin-Liste + E-Mail an den Admin), Pro bleibt an. Damit kann MGD Login Pro 0.4.4 den Tagescheck nutzen.

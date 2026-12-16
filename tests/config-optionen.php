@@ -16,6 +16,7 @@ function wp_strip_all_tags($t) { return strip_tags((string) $t); }
 
 $root = dirname(__DIR__) . '/mgd-wordpress-login/';
 require $root . 'includes/class-mgd-login-templates.php';
+require $root . 'includes/class-mgd-login-styles.php';
 require $root . 'includes/class-mgd-login-settings.php';
 spl_autoload_register(static function (string $c) use ($root): void {
     $p = 'Mgd\\WordPressLogin\\Kit\\';

@@ -69,6 +69,34 @@ final class MGD_Login_Admin {
 		echo '</p>';
 	}
 
+	// Feinschliff: einklappbare Gruppen aus MGD_Login_Styles
+	private function styles( array $s ): void {
+		foreach ( MGD_Login_Styles::groups() as $gid => $group ) {
+			echo '<details class="mgd-la-group" data-group="' . esc_attr( $gid ) . '"><summary><span>' . esc_html( $group['title'] ) . '</span> <span class="mgd-la-count" hidden></span></summary><div class="mgd-la-group__body">';
+			if ( '' !== $group['hint'] ) {
+				echo '<p class="description">' . esc_html( $group['hint'] ) . '</p>';
+			}
+			echo '<div class="mgd-la-cols">';
+			foreach ( $group['fields'] as $key => $f ) {
+				$id = 'mgd-' . $key;
+				echo '<p class="mgd-la-field"><label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . '</label>';
+				if ( 'color' === $f['type'] ) {
+					echo '<input type="text" data-mgd-color class="mgd-la-style" id="' . esc_attr( $id ) . '" name="' . esc_attr( $this->name( $key ) ) . '" value="' . esc_attr( (string) $s[ $key ] ) . '" placeholder="Vorlage" maxlength="7">';
+				} elseif ( 'select' === $f['type'] ) {
+					echo '<select class="mgd-la-style" id="' . esc_attr( $id ) . '" name="' . esc_attr( $this->name( $key ) ) . '"><option value="">Wie die Vorlage</option>';
+					foreach ( $f['choices'] as $val => $text ) {
+						echo '<option value="' . esc_attr( $val ) . '" ' . selected( $s[ $key ], $val, false ) . '>' . esc_html( $text ) . '</option>';
+					}
+					echo '</select>';
+				} else {
+					echo '<span class="mgd-la-num"><input type="number" class="mgd-la-style" id="' . esc_attr( $id ) . '" name="' . esc_attr( $this->name( $key ) ) . '" value="' . esc_attr( (string) $s[ $key ] ) . '" min="' . (int) $f['min'] . '" max="' . (int) $f['max'] . '" placeholder="Vorlage"> ' . esc_html( $f['unit'] ) . '</span>';
+				}
+				echo '</p>';
+			}
+			echo '</div><p><button type="button" class="button" data-group-reset>Diese Gruppe zurücksetzen</button></p></div></details>';
+		}
+	}
+
 	private function media( array $s, string $key, string $label, string $button ): void {
 		$id  = (int) $s[ $key ];
 		$img = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
@@ -166,7 +194,7 @@ final class MGD_Login_Admin {
 								$this->color( $s, 'text', 'Textfarbe' );
 								?>
 							</div>
-							<p id="mgd-la-contrast" class="mgd-la-warn" role="status" hidden>⚠️ Text und Karte haben wenig Kontrast. Das ist schwer lesbar. Wähle eine hellere oder dunklere Textfarbe.</p>
+							<p id="mgd-la-contrast" class="mgd-la-warn" role="status" hidden>Text und Karte haben wenig Kontrast. Das ist schwer lesbar. Wähle eine hellere oder dunklere Textfarbe.</p>
 						</section>
 
 						<section class="mgd-la-box">
@@ -220,7 +248,13 @@ final class MGD_Login_Admin {
 						</section>
 
 						<section class="mgd-la-box">
-							<h2><span>5</span> Texte</h2>
+							<h2><span>5</span> Feinschliff</h2>
+							<p class="description">Klapp eine Gruppe auf und ändere nur, was du willst. Ein leeres Feld heißt: so wie in der Vorlage. Gilt für alle Layouts.</p>
+							<?php $this->styles( $s ); ?>
+						</section>
+
+						<section class="mgd-la-box">
+							<h2><span>6</span> Texte</h2>
 							<p class="mgd-la-field"><label for="mgd-title">Überschrift über dem Formular</label>
 								<input type="text" class="large-text" id="mgd-title" name="<?php echo esc_attr( $this->name( 'title' ) ); ?>" value="<?php echo esc_attr( $s['title'] ); ?>" placeholder="z. B. Willkommen zurück" maxlength="80"></p>
 							<p class="mgd-la-field"><label for="mgd-subtitle">Text darunter</label>
@@ -231,7 +265,7 @@ final class MGD_Login_Admin {
 						</section>
 
 						<section class="mgd-la-box">
-							<h2><span>6</span> Animation und Effekte</h2>
+							<h2><span>7</span> Animation und Effekte</h2>
 							<p><label><input type="checkbox" name="<?php echo esc_attr( $this->name( 'animation' ) ); ?>" value="1" <?php checked( $s['animation'], 1 ); ?>> Animationen einschalten</label></p>
 							<p class="description">Jedes Layout bringt eigene Effekte mit. Hier kannst du sie ändern. „Wie das Layout“ heißt: so, wie das Layout es vorsieht.</p>
 							<div class="mgd-la-cols">
@@ -250,11 +284,11 @@ final class MGD_Login_Admin {
 								?>
 							</div>
 							<p class="description">Position „Links“ oder „Rechts“ gilt nur auf großen Bildschirmen. Auf dem Handy steht die Karte immer in der Mitte.</p>
-							<p class="description">⚠️ Wer in seinem Gerät „Bewegung reduzieren“ eingestellt hat, sieht automatisch keine Animation. Das ist Absicht.</p>
+							<p class="description">Wer in seinem Gerät „Bewegung reduzieren“ eingestellt hat, sieht automatisch keine Animation. Das ist Absicht.</p>
 						</section>
 
 						<section class="mgd-la-box">
-							<h2><span>7</span> Für Fortgeschrittene</h2>
+							<h2><span>8</span> Für Fortgeschrittene</h2>
 							<p class="mgd-la-field"><label for="mgd-custom_css">Eigenes CSS für die Login-Seite</label>
 								<textarea class="large-text code" rows="6" id="mgd-custom_css" name="<?php echo esc_attr( $this->name( 'custom_css' ) ); ?>" spellcheck="false" placeholder="body.login #login h1 a { }"><?php echo esc_textarea( $s['custom_css'] ); ?></textarea>
 								<span class="description">Kein HTML, kein @import. Wird nach dem Template geladen.</span></p>

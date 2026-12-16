@@ -76,7 +76,7 @@ final class MGD_Login_Settings {
 			'position'     => '',
 			'custom_css'   => '',
 			'delete_data'  => 0,
-		);
+		) + MGD_Login_Styles::defaults();
 	}
 
 	public static function get(): array {
@@ -160,6 +160,9 @@ final class MGD_Login_Settings {
 		}
 		$amount                 = self::num( $raw, 'particle_amount', 10, 200 );
 		$out['particle_amount'] = '' === $amount ? 100 : $amount;
+
+		// Feinschliff: Farben, Rahmen, Maße
+		$out = array_merge( $out, MGD_Login_Styles::sanitize( $raw ) );
 
 		$out['custom_css'] = self::clean_css( (string) ( $raw['custom_css'] ?? '' ) );
 		return $out;
