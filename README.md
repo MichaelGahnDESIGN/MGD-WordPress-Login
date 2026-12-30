@@ -2,7 +2,7 @@
 
 Ein richtig schöner Login für WordPress. Du wählst ein Template, passt Farben, Logo und Hintergrund an und siehst das Ergebnis sofort live. Ohne Schriften-Download und ohne fremde Tracker.
 
-> Stand: Version 2.6.3. Getestet mit WordPress 6.x und PHP 8.5.
+> Stand: Version 2.6.4. Getestet mit WordPress 6.x und PHP 8.5.
 
 ## Neu in 2.6.0
 
@@ -117,8 +117,8 @@ Gut zu wissen:
 - Keine externen Schriften, keine CDN-Skripte, keine fremden Tracker
 - Alles läuft lokal von deinem Server
 - Nur für Updates fragt WordPress bei theme.michael-gahn.de und GitHub an. Dabei sehen die Server die Adresse (IP) deines Servers.
-- Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.
-- So schaltest du das ab: **MGD Login → Info und Updates** öffnen, bei **Installation melden** den Haken entfernen und **Speichern** klicken. Der Eintrag auf theme.michael-gahn.de wird dann gelöscht. Das Plugin funktioniert genauso weiter.
+- Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).
+- So schaltest du das ab: **MGD Login → Info und Updates** öffnen, bei **Automatische Updates** den Haken entfernen und **Speichern** klicken. Der Eintrag auf theme.michael-gahn.de wird dann gelöscht. Das Plugin funktioniert genauso weiter.
 - Beim Löschen des Plugins bleiben Einstellungen erhalten, außer du hakst „Einstellungen beim Löschen entfernen“ an
 
 ## Eigene Templates oder Pro-Templates (für Entwickler)
@@ -130,7 +130,7 @@ Siehe [docs/PRO-TEMPLATES.md](docs/PRO-TEMPLATES.md). Kurz: Ein Zusatz-Plugin tr
 ```bash
 php tests/settings.php           # schneller Test ohne WordPress
 php tests/kit.php                # Test Baukasten und Update-Datei
-php tests/install.php            # Test Installation melden (Free-Lizenz)
+php tests/install.php            # Test Automatische Updates (Free-Lizenz)
 python3 scripts/build-package.py # ZIP bauen nach artifacts/
 ```
 

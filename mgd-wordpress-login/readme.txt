@@ -3,7 +3,7 @@ Contributors: michaelgahndesign
 Tags: login, login page, custom login, design
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 2.6.3
+Stable tag: 2.6.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Du wählst ein Template, passt Farben, Logo und Hintergrund an und siehst das Er
 * Live-Vorschau im Backend (Desktop, Tablet, Handy)
 * Keine externen Schriften, keine CDN-Skripte, keine fremden Tracker
 
-Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.
+Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).
 
 Updates kommen über theme.michael-gahn.de und GitHub. Vor dem Einspielen wird die Datei mit einer Prüfsumme (SHA-256) geprüft.
 
@@ -92,4 +92,4 @@ Updates kommen über theme.michael-gahn.de und GitHub. Vor dem Einspielen wird d
 * Effekte frei wählbar: Partikel, Lichtkegel, Karten-Effekte, Position der Karte
 
 = 1.5.0 =
-* Neu: Das Plugin meldet sich höchstens einmal am Tag bei theme.michael-gahn.de. Abschaltbar unter MGD Login → Installation melden.
+* Neu: Automatische Updates sind ab Werk aus. Schaltest du sie ein, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de. Abschaltbar unter MGD Login → Automatische Updates.

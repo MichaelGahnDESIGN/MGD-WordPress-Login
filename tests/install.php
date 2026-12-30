@@ -38,9 +38,9 @@ function check( string $name, bool $ok ): void {
 $c = WordPress::client( 'mgd-wordpress-login', 'wordpress', '1.5.0' );
 check( 'Client wird gebaut (Produktname gültig)', null !== $c );
 check( 'Falscher Produktname gibt null statt Fehler', null === WordPress::client( 'Kaputt Name!', 'wordpress', '1.5.0' ) );
-check( 'Schalter ab Werk an', $c->isEnabled() );
+check( 'Schalter ab Werk aus (Kit 1.37)', ! $c->isEnabled() );
 $html = WordPress::settingsHtml( 'mgd-wordpress-login', 'wordpress', '1.5.0' );
-check( 'Einstellungen zeigen Schalter angehakt', str_contains( $html, 'mgd_install_report_mgd_wordpress_login' ) && str_contains( $html, 'checked' ) );
+check( 'Einstellungen zeigen Schalter ohne Haken', str_contains( $html, 'mgd_install_report_mgd_wordpress_login' ) && ! str_contains( $html, ' checked' ) );
 check( 'Einstellungen zeigen freigegebenen Hinweistext', str_contains( $html, htmlspecialchars( Settings::HINT, ENT_QUOTES ) ) );
 check( 'Einstellungen haben Nonce-Feld', str_contains( $html, '_mgd_install_nonce' ) );
 $c->setEnabled( false );
